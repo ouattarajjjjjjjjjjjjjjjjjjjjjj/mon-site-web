@@ -1,0 +1,70 @@
+<!--
+const cartList = document.getElementById('cart-list');
+function renderCart(){
+const items = cartItems();
+cartList.innerHTML = items.length ? '' : '<div class="muted">Votre panier est vide.</div>';
+items.forEach(it => {
+const el = document.createElement('div'); el.className = 'cart-item';
+el.innerHTML = `
+<div style="flex:1">
+<div style="font-weight:600">${it.name}</div>
+<div class="muted" style="font-size:.9rem">${fmt(it.price)} · ${fmt(it.price*it.qty)}</div>
+</div>
+<div style="display:flex;align-items:center;gap:.4rem">
+<div class="qty">
+<button class="muted qty-btn" data-id="${it.id}" data-op="-">-</button>
+<div aria-live="polite" style="min-width:22px;text-align:center">${it.qty}</div>
+<button class="muted qty-btn" data-id="${it.id}" data-op="+">+</button>
+</div>
+<button class="muted" aria-label="Supprimer ${it.name}" data-id="${it.id}">x</button>
+</div>
+`;
+cartList.appendChild(el);
+});
+
+
+// lier boutons qty / remove
+document.querySelectorAll('.qty-btn').forEach(b => b.addEventListener('click', e => {
+const id = e.currentTarget.dataset.id; const op = e.currentTarget.dataset.op;
+if(op === '+') setQty(id, (cart[id]||0) + 1);
+else setQty(id, (cart[id]||0) - 1);
+}));
+document.querySelectorAll('[aria-label^="Supprimer"]').forEach(b => b.addEventListener('click', e => {
+const id = e.currentTarget.dataset.id; removeFromCart(id);
+}));
+
+
+document.getElementById('cart-total').textContent = fmt(cartTotal());
+updateSummary();
+}
+
+
+function updateSummary(){
+const count = Object.values(cart).reduce((s,n)=>s+n,0);
+const el = document.getElementById('cart-summary');
+el.textContent = `${count} article${count>1?'s':''} · ${fmt(cartTotal())}`;
+}
+
+
+// Modal checkout
+const modal = document.getElementById('modal');
+document.getElementById('checkout-btn').addEventListener('click', () => {
+if(Object.keys(cart).length === 0){ alert('Le panier est vide.'); return; }
+modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+});
+document.getElementById('cancel-btn').addEventListener('click', () => {
+modal.classList.remove('open'); modal.setAttribute('aria-hidden','true');
+});
+document.getElementById('confirm-btn').addEventListener('click', () => {
+// simulation de validation
+alert('Commande confirmée — simulation. Total: ' + fmt(cartTotal()));
+cart = {}; saveCart(); renderCart(); modal.classList.remove('open'); modal.setAttribute('aria-hidden','true');
+});
+
+
+// Initialisation
+document.getElementById('year').textContent = new Date().getFullYear();
+renderProducts(); renderCart();
+</script>
+</body>
+</html>
